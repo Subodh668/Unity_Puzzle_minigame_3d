@@ -37,10 +37,11 @@ public class LeverDoor : MonoBehaviour
 
     public void ActivateLever1()
     {
-        lever1On = true;
-        HintUI.instance?.ShowHint("Lever 1 activated! Hurry — it resets!", 2f);
-        if (lever1ResetCoroutine != null) StopCoroutine(lever1ResetCoroutine);
-        lever1ResetCoroutine = StartCoroutine(ResetLever1());
+         lever1On = true;
+    Debug.Log("Lever1 ON — lever2 is: " + lever2On);
+    HintUI.instance?.ShowHint("Lever 1 activated! Hurry — it resets!", 2f);
+    if (lever1ResetCoroutine != null) StopCoroutine(lever1ResetCoroutine);
+    lever1ResetCoroutine = StartCoroutine(ResetLever1());
     }
 
     public void ActivateLever2()

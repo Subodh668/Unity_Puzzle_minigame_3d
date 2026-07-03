@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6930790281809113264}
   - component: {fileID: -7678050845016393143}
   - component: {fileID: 7658775902480301218}
+  - component: {fileID: -3787772753005947851}
   m_Layer: 0
   m_Name: Ceiling_Block
   m_TagString: Untagged
@@ -140,3 +141,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-3787772753005947851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202711274905857282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a531561575cfa9544a098ba64289f97e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CeilingBlockDamage

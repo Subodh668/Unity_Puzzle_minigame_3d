@@ -7,7 +7,6 @@ public class FallingTile : MonoBehaviour
 {
     public float fallDelay = 0.8f;
     public float resetDelay = 3f;
-    public float fallDistance = 10f;
 
     private Vector3 startPos;
     private Rigidbody rb;
@@ -20,10 +19,9 @@ public class FallingTile : MonoBehaviour
         rb.isKinematic = true;
     }
 
-    void OnTriggerEnter(Collider other)
+    public void TriggerFall()
     {
         if (triggered) return;
-        if (!other.CompareTag("Player")) return;
         triggered = true;
         StartCoroutine(FallAndReset());
     }
@@ -31,12 +29,12 @@ public class FallingTile : MonoBehaviour
     IEnumerator FallAndReset()
     {
         yield return new WaitForSeconds(fallDelay);
-        rb.isKinematic = false;         // tile drops under gravity
+        rb.isKinematic = false;         // tile drops
 
         yield return new WaitForSeconds(resetDelay);
         rb.isKinematic = true;
         rb.linearVelocity = Vector3.zero;
-        transform.position = startPos;  // snap back to original position
+        transform.position = startPos;
         triggered = false;
     }
 }

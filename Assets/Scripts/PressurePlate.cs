@@ -8,7 +8,7 @@ using System.Collections;
 public class PressurePlate : MonoBehaviour
 {
     public Rigidbody[] ceilingBlocks;
-    public float blockResetDelay = 4f;
+    public float blockResetDelay = 2f;
 
     private Vector3[] blockStartPositions;
     private bool triggered = false;

@@ -16,3 +16,8 @@
 *.fbx binary
 *.wav binary
 *.mp3 binary
+
+*.anim text eol=lf
+*.controller text eol=lf
+*.mat text eol=lf
+*.asmdef text eol=lf

@@ -131,15 +131,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnInteract(InputValue v)
     {
-        // This is where you would handle the interaction logic, such as raycasting to detect interactable objects.
         if (v.isPressed) interactRequested = true;
-        Ray ray = new Ray(camTransform.position, camTransform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, 2.5f))
-        {
-            // Try calling OnInteract on whatever we're looking at
-            hit.collider.SendMessageUpwards("OnInteract", SendMessageOptions.DontRequireReceiver);
-        }
-
     }
 
     // Previous / Next — useful for weapon or item cycling
@@ -154,6 +146,7 @@ public class PlayerController : MonoBehaviour
         HandleAttack();
         HandleInteract();
         HandleCycle();
+        CheckInteractPrompt();
     }
 
     // ── FixedUpdate: physics ─────────────────────────────────────────
@@ -163,6 +156,23 @@ public class PlayerController : MonoBehaviour
         HandleMovement();
         HandleJump();
     }
+
+    private void CheckInteractPrompt()
+{
+    Ray ray = new Ray(camTransform.position, camTransform.forward);
+
+    if (Physics.Raycast(ray, out RaycastHit hit, 2.5f))
+    {
+        if (hit.collider.CompareTag("Interactable") ||
+            hit.collider.GetComponentInParent<Lever>() != null)
+        {
+            HintUI.instance?.ShowHint("Press E to Interact", 99f);
+            return;
+        }
+    }
+
+    HintUI.instance?.ShowHint("", 0f);
+}
 
     // ════════════════════════════════════════════════════════════════
     private void HandleLook()
@@ -214,12 +224,22 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Attack! — connect your weapon/animation logic here.");
         attackRequested = false;
     }
+    
 
     private void HandleInteract()
     {
         if (!interactRequested) return;
-        Debug.Log("Interact! — raycast for interactable objects here.");
-        interactRequested = false;
+    interactRequested = false;
+
+    // SphereCast is forgiving — 0.3f radius,no need to aim perfectly
+    Ray ray = new Ray(camTransform.position, camTransform.forward);
+    Debug.DrawRay(camTransform.position, camTransform.forward * 3f, Color.green, 1f);
+
+    if (Physics.SphereCast(ray, 0.3f, out RaycastHit hit, 3f))
+    {
+        Debug.Log("Hit: " + hit.collider.gameObject.name);
+        hit.collider.SendMessageUpwards("OnInteract", SendMessageOptions.DontRequireReceiver);
+    }
     }
 
     private void HandleCycle()
